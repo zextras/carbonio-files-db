@@ -2,22 +2,27 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// Generated from the packaged template on every upgrade and setup:
-// local edits to this file are overwritten.
+// Generated from the packaged template by carbonio-files-db setup and, in the sidecar image,
+// at container start: local edits to this file are overwritten.
 // To change the values, set them in /etc/zextras/service-discover/carbonio-files-db.env
-// (KEY=value lines; keys and defaults are printed at the end of carbonio-files-db setup),
-// then run carbonio-files-db setup.
+// (KEY=value lines; in the sidecar image, container environment variables).
+// Invalid values fall back to the defaults printed at the end of carbonio-files-db setup.
 
+{{ $duration := "^([0-9]+(ns|us|ms|s|m|h))+$" -}}
+{{ $address := "^[A-Za-z0-9.:-]+$" -}}
+{{ $db_address := "127.0.0.1" }}{{ if env "DB_ADDRESS" | regexMatch $address }}{{ $db_address = env "DB_ADDRESS" }}{{ end -}}
+{{ $check_timeout := "1s" }}{{ if env "CHECK_TIMEOUT" | regexMatch $duration }}{{ $check_timeout = env "CHECK_TIMEOUT" }}{{ end -}}
+{{ $check_interval := "5s" }}{{ if env "CHECK_INTERVAL" | regexMatch $duration }}{{ $check_interval = env "CHECK_INTERVAL" }}{{ end -}}
 services {
   check {
-    tcp      = "{{ or (env "DB_ADDRESS") "127.0.0.1" }}:5432"
-    timeout  = "{{ or (env "CHECK_TIMEOUT") "1s" }}"
-    interval = "{{ or (env "CHECK_INTERVAL") "5s" }}"
+    tcp      = "{{ $db_address }}:5432"
+    timeout  = "{{ $check_timeout }}"
+    interval = "{{ $check_interval }}"
   }
   connect {
     sidecar_service {
       proxy {
-        local_service_address = "{{ or (env "DB_ADDRESS") "127.0.0.1" }}"
+        local_service_address = "{{ $db_address }}"
       }
     }
   }

@@ -71,7 +71,6 @@ service-discover service-token prune-legacy --service carbonio-files-db --policy
 
 # Limit token visibility as much as possible
 export -n CONSUL_HTTP_TOKEN
-rc=$?
 cat << 'EOF'
 
 Sidecar Config (overridable by /etc/zextras/service-discover/carbonio-files-db.env, apply with carbonio-files-db setup)
@@ -85,4 +84,3 @@ Sidecar Config (overridable by /etc/zextras/service-discover/carbonio-files-db.e
 └────────────────┴───────────┘
 
 EOF
-exit "${rc}"
