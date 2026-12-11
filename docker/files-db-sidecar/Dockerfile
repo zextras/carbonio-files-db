@@ -42,7 +42,7 @@ RUN set -eux; \
     cp -a /x/usr/lib/${TRIPLET}/libsasl2.so.*       "/out/usr/lib/${TRIPLET}/"; \
     cp -a /x/lib/${TRIPLET}/libreadline.so.*        "/out/usr/lib/${TRIPLET}/"
 
-FROM --platform=$BUILDPLATFORM docker.io/library/alpine:3.23 AS consul-template
+FROM --platform=$BUILDPLATFORM docker.io/library/alpine:3.25 AS consul-template
 ARG TARGETARCH
 ARG CONSUL_TEMPLATE_VERSION=0.42.1
 RUN apk add --no-cache curl unzip && \
