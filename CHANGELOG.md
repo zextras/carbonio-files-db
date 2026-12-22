@@ -1,3 +1,5 @@
+## [0.6.47](https://github.com/zextras/carbonio-files-db/compare/v0.6.46...v0.6.47) (2026-12-22)
+
 ## [0.6.46](https://github.com/zextras/carbonio-files-db/compare/v0.6.45...v0.6.46) (2026-12-21)
 
 ## [0.6.45](https://github.com/zextras/carbonio-files-db/compare/v0.6.44...v0.6.45) (2026-12-15)
